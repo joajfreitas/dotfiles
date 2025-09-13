@@ -146,6 +146,12 @@ M.setup = function()
         },
         { "nvim-telescope/telescope-symbols.nvim" },
         {
+            'nvim-telescope/telescope-project.nvim',
+            dependencies = {
+                'nvim-telescope/telescope.nvim',
+            },
+        },
+        {
             "folke/which-key.nvim",
             event = "VeryLazy",
             init = function()
@@ -156,6 +162,7 @@ M.setup = function()
         {
             "L3MON4D3/LuaSnip",
             dependencies = { "rafamadriz/friendly-snippets" },
+	    build = "make install_jsregexp"
         },
         { "saadparwaiz1/cmp_luasnip" },
         { "pocco81/true-zen.nvim" },
@@ -172,12 +179,6 @@ M.setup = function()
             "lewis6991/gitsigns.nvim",
             config = function()
                 require("gitsigns").setup()
-            end,
-        },
-        {
-            "ahmedkhalf/project.nvim",
-            config = function()
-                require("project_nvim").setup()
             end,
         },
         {
@@ -210,15 +211,6 @@ M.setup = function()
             opts = {}
         },
         { "ActivityWatch/aw-watcher-vim" },
-        {
-            "ahmedkhalf/project.nvim",
-            config = function()
-                require("project_nvim").setup {
-                    patterns = { ".git", "Makefile", "CMakeLists.txt", "Cargo.toml" },
-                    silent_chdir = false,
-                }
-            end
-        },
         {
             "epwalsh/obsidian.nvim",
             version = "*",
@@ -307,12 +299,12 @@ M.setup = function()
         }
     })
 
-    -- local dap = require("dap")
-    -- dap.adapters.gdb = {
-    --     type = "executable",
-    --     command = "gdb",
-    --     args = { "--interpreter=dap", "--eval-command", "set print pretty on" }
-    -- }
+     local dap = require("dap")
+     dap.adapters.gdb = {
+         type = "executable",
+         command = "gdb",
+         args = { "--interpreter=dap", "--eval-command", "set print pretty on" }
+     }
 
     -- dap.adapters.codelldb = {
     --     type = "server",
@@ -323,23 +315,23 @@ M.setup = function()
     --     },
     -- }
 
-    -- dap.configurations.c = {
-    --     {
-    --         name = 'Attach to gdbserver :1234',
-    --         type = 'gdb',
-    --         request = 'attach',
-    --         target = 'localhost:1234',
-    --         program = function()
-    --             return vim.fn.input('Path to executable: ',
-    --                 '/home/joaj/bmw/orion2/bazel-bin/test/planning/motion_planning/behavior/lane_change/lane_segment_sequence_test')
-    --         end,
-    --         cwd = '${workspaceFolder}'
-    --     },
-    -- }
+     dap.configurations.c = {
+         {
+             name = 'Attach to gdbserver :1234',
+             type = 'gdb',
+             request = 'attach',
+             target = 'localhost:1234',
+             program = function()
+                 return vim.fn.input('Path to executable: ',
+                     '/home/joaj/bmw/orion2/bazel-bin/test/planning/motion_planning/behavior/lane_change/lane_segment_sequence_test')
+             end,
+             cwd = '${workspaceFolder}'
+         },
+     }
 
 
-    -- dap.configurations.cpp = dap.configurations.c
-    -- dap.configurations.rust = dap.configurations.c
+    dap.configurations.cpp = dap.configurations.c
+    dap.configurations.rust = dap.configurations.c
 
     vim.notify = require("notify")
 end

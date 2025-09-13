@@ -1,3 +1,50 @@
+# default cache directory
+export ZSH_EVALCACHE_DIR=${ZSH_EVALCACHE_DIR:-"$HOME/.zsh-evalcache"}
+
+function _evalcache () {
+  local cmdHash="nohash" data="$*" name
+
+  # use the first non-variable argument as the name
+  for name in $@; do
+    if [ "${name}" = "${name#[A-Za-z_][A-Za-z0-9_]*=}" ]; then
+      break
+    fi
+  done
+
+  # if command is a function, include its definition in data
+  if typeset -f "${name}" > /dev/null; then
+    data=${data}$(typeset -f "${name}")
+  fi
+
+  if builtin command -v md5 > /dev/null; then
+    cmdHash=$(echo -n "${data}" | md5)
+  elif builtin command -v md5sum > /dev/null; then
+    cmdHash=$(echo -n "${data}" | md5sum | cut -d' ' -f1)
+  fi
+
+  local cacheFile="$ZSH_EVALCACHE_DIR/init-${name##*/}-${cmdHash}.sh"
+
+  if [ "$ZSH_EVALCACHE_DISABLE" = "true" ]; then
+    eval ${(q)@}
+  elif [ -s "$cacheFile" ]; then
+    source "$cacheFile"
+  else
+    if type "${name}" > /dev/null; then
+      echo "evalcache: ${name} initialization not cached, caching output of: $*" >&2
+      mkdir -p "$ZSH_EVALCACHE_DIR"
+      eval ${(q)@} > "$cacheFile"
+      source "$cacheFile"
+    else
+      echo "evalcache: ERROR: ${name} is not installed or in PATH" >&2
+    fi
+  fi
+}
+
+function _evalcache_clear () {
+  rm -i "$ZSH_EVALCACHE_DIR"/init-*.sh
+}
+
+
 # Source the common bash/zsh aliases
 source ~/.aliases
 source ~/.profile
@@ -6,9 +53,19 @@ source ~/.profile
 
 zstyle ':completion:*' menu select
 
+
 #info here: http://stackoverflow.com/a/19601821/4921402
 autoload -Uz compinit && compinit -u
 autoload bashcompinit
+autoload -Uz promptinit
+# XDG compliance
+compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
+if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
+	compinit;
+else
+	compinit -C;
+fi;
+promptinit
 
 ### fuzzy completion
 # lifted from http://superuser.com/a/815317/555734
@@ -26,10 +83,6 @@ zstyle ':completion:*:functions' ignored-patterns '_*'
 zstyle ':completion:*' format $'\n%F{yellow}Completing %d%f\n'
 zstyle ':completion:*' group-name ''
 
-autoload -Uz promptinit
-autoload -Uz compinit prompinit
-compinit
-promptinit
 
 # End of lines added by compinstall
 
@@ -44,21 +97,6 @@ RPROMPT='%?'
 
 autoload -Uz run-help
 alias help=run-help
-
-#setopt prompt_subst
-
-#function zle-line-init zle-keymap-select {
-#    VIM_PROMPT="%{$fg_bold[yellow]%}[% NORMAL]% %{$reset_color%}"
-#
-#	PROMPT="[%F{red}%n@%M%F{white}] [%F{green}%T%F{white}] [%F{yellow}%~%F{white}] ${${KEYMAP/vicmd/$VIM_PROMPT}/(main|viins)/[INSERT]} $EPS1
-# %F{white}-> %F{grey}"
-#    zle reset-prompt
-#}
-
-#PROMPT=$'[%F{red}%n@%M%F{white}] [%F{green}%T%F{white}] [%F{yellow}%~%F{white}] ${${KEYMAP/vicmd/$VIM_PROMPT}/(main|viins)/[INSERT]} %? $EPS1
-# %F{white}->%F{014} %{\e[0m%}'
-#zle -N zle-line-init
-#zle -N zle-keymap-select
 
 # Use vim cli mode
 bindkey '^P' up-history
@@ -85,9 +123,7 @@ bindkey -M vicmd v edit-command-line
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=7'
 
-# XDG compliance
-compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
 
-eval "$(zoxide init zsh)"
-eval "$(starship init zsh)"
-eval "$(atuin init zsh --disable-up-arrow)"
+_evalcache zoxide init zsh
+_evalcache starship init zsh
+_evalcache atuin init zsh --disable-up-arrow

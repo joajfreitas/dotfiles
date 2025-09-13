@@ -109,13 +109,6 @@ bindsym $mod+Shift+s sticky toggle
 
 bindsym $mod+Shift+m exec "i3-msg sticky toggle; i3-msg floating enable; i3-msg resize set width 500 px; i3-msg resize set height 300 px; i3-msg move position 850 px 450 px;"
 
-# change borders
-# no border
-#bindsym $mod+u border none
-# small border
-#bindsym $mod+y border pixel 2
-# normal border
-
 # toggle floating
 bindsym $mod+space focus mode_toggle
 
@@ -232,7 +225,6 @@ bindsym Print exec scrot -e 'mv $f ~/media/screenshots/ && notify-send "screensh
 # take screenshot of current window
 bindsym --release Control+Print exec scrot -s -e 'mv $f ~/media/screenshots && notify-send "window saved in ~/media /screenshots/$f"'
 
-# toggle audio
 bindsym XF86AudioMute exec "pactl set-sink-mute @DEFAULT_SINK@ toggle && pkill -RTMIN+10 i3blocks"
 # toggle mic
 bindsym XF86AudioMicMute exec "amixer set Capture toggle; pkill -RTMIN+10 i3blocks"
@@ -259,8 +251,7 @@ bindsym XF86AudioPrev exec playerctl previous
 
 # lauch rofi-bookmarks
 bindsym $mod+Shift+b exec marcador rofi
-bindsym $mod+b exec clipmenu
-bindsym $mod+y exec rofi -show combi -combi-modes "window" -modes combi
+bindsym $mod+b exec CM_LAUNCHER=rofi clipmenu
 
 # lauch hotkeys
 bindsym $mod+i exec /home/joaj/bin/hotkeys
@@ -322,10 +313,8 @@ exec --no-startup-id nm-applet
 exec_always --no-startup-id xss-lock -- slock
 exec --no-startup-id discord
 exec --no-startup-id telegram-desktop
-exec --no-startup-id spotify
+exec --no-startup-id spotify-launcher
 exec --no-startup-id blueman-applet
-exec --no-startup-id nasa-wallpaper -a
-exec --no-startup-id thunderbird
 exec_always --no-startup-id picom
 exec_always --no-startup-id clipmenud &
 exec_always --no-startup-id /home/joaj/bin/layout.sh
@@ -343,6 +332,10 @@ client.urgent           $urgent-bg-color  $urgent-bg-color  $text-color  $urgent
 bindsym $mod+p exec rofi-pass
 # launch rofi
 bindsym $mod+d exec dmenu_run -nb '$bg-color' -sb '$accent' -p 'λ'
+# launch window switcher
+bindsym $mod+y exec rofi -combi-modi window -show combi -modi combi
+# expo
+bindsym $mod+z exec --no-startup-id flash_window
 
 bindsym $mod+Shift+y exec xdotool click 4
 bindsym $mod+Shift+u exec xdotool click 5

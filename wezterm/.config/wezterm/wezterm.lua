@@ -1,11 +1,11 @@
 local wezterm = require("wezterm")
 
 function appearance(wezterm)
-	if wezterm.gui.get_appearance() == "Light" then
-		return "GruvboxLight"
-	else
-		return "GruvboxDark"
-	end
+    if wezterm.gui.get_appearance() == "Light" then
+        return "GruvboxLight"
+    else
+        return "GruvboxDark"
+    end
 end
 
 return {

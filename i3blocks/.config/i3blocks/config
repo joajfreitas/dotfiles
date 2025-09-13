@@ -51,6 +51,20 @@ label=T
 interval=10
 T_WARN=70
 T_CRIT=90
+SENSOR_CHIP="thinkpad-isa-0000"
+
+# Battery indicator
+#
+# The battery instance defaults to 0.
+[battery]
+label=BAT
+label=⚡
+interval=30
+
+[backlight]
+label=☀
+interval=20
+STEP_SIZE=5
 
 [volume]
 label=♪
@@ -75,9 +89,3 @@ interval=5
 interval=once
 format=json
 markup=pango
-
-# OpenVPN support
-#
-# Support multiple VPN, with colors.
-#[openvpn]
-#interval=20
