@@ -177,6 +177,24 @@ M.dap_keymaps = function(wk)
     }
 end
 
+--- Test keymaps (neotest)
+M.neotest_keymaps = function(wk)
+    local neotest = require 'neotest'
+    wk.add {
+        { '<leader>t',  group = 'Test' },
+        { '<leader>tt', function() neotest.run.run() end,                    desc = 'Run nearest test' },
+        { '<leader>tf', function() neotest.run.run(vim.fn.expand '%') end,   desc = 'Run tests in file' },
+        { '<leader>tl', function() neotest.run.run_last() end,               desc = 'Run last test' },
+        { '<leader>td', function() neotest.run.run { strategy = 'dap' } end, desc = 'Debug nearest test' },
+        { '<leader>ta', function() neotest.run.attach() end,                 desc = '[a]ttach to running test' },
+        { '<leader>tS', function() neotest.summary.toggle() end,             desc = 'Test [S]ummary' },
+        { '<leader>to', function() neotest.output.open { enter = true } end, desc = 'Test [o]utput' },
+        { '<leader>tO', function() neotest.output_panel.toggle() end,        desc = 'Test output panel' },
+        { '<leader>tq', function() neotest.run.stop() end,                   desc = 'Stop running tests' },
+        { '<leader>tr', '<cmd>RustLsp testables<cr>',                        desc = '[R]ust testables (rustaceanvim)' },
+    }
+end
+
 M.gitsigns_keymaps = function(wk)
     local gitsigns = require 'gitsigns'
     wk.add {
@@ -290,6 +308,7 @@ M.setup = function()
     M.lsp_keymaps(wk)
     M.zen_mode_keymaps(wk)
     M.dap_keymaps(wk)
+    M.neotest_keymaps(wk)
     M.gitsigns_keymaps(wk)
     M.neogit_keymaps(wk)
 
