@@ -36,10 +36,12 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 -- Set conceallevel to 1 for markdown files, needed for obsidian.nvim
 vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWinEnter' }, {
     pattern = { '*.md' },
-    command = 'lua vim.opt.conceallevel = 1',
+    callback = function()
+        vim.opt_local.conceallevel = 1
+    end,
 })
 
-vim.opt.termsync = false
+vim.opt.termsync = true
 
 require('plugins').setup()
 require('luasnip.loaders.from_lua').load { paths = '~/.config/nvim/luasnippets' }
@@ -47,5 +49,6 @@ require('keybindings').setup()
 require('colorscheme').setup()
 require('neovide').setup()
 require('completion').setup()
+require('lsp').setup()
 require('dap_config').setup()
 require('gitsigns_config').setup()

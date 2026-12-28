@@ -70,7 +70,6 @@ M.setup = function()
         --- LSP ---
         { 'neovim/nvim-lspconfig' },
         { 'mason-org/mason.nvim',              opts = {} },
-        { 'williamboman/mason-lspconfig.nvim', opts = {} },
         { 'hrsh7th/nvim-cmp' },
         { 'hrsh7th/cmp-nvim-lsp' },
         { 'hrsh7th/cmp-buffer' },
@@ -82,10 +81,6 @@ M.setup = function()
             'folke/trouble.nvim',
             opts = {},
             cmd = 'Trouble',
-        },
-        {
-            'zbirenbaum/copilot-cmp',
-            opts = {},
         },
         {
             'L3MON4D3/LuaSnip',
@@ -190,7 +185,6 @@ M.setup = function()
                 },
                 { 'nvim-tree/nvim-web-devicons', enabled = vim.g.have_nerd_font },
                 { 'nvim-telescope/telescope-ui-select.nvim' },
-                { 'ahmedkhalf/project.nvim' }
             },
             config = function()
                 require('telescope').setup {
@@ -233,7 +227,6 @@ M.setup = function()
         },
         { 'ledger/vim-ledger' },
         { 'piero-vic/cmp-ledger' },
-        { 'lewis6991/gitsigns.nvim' },
         {
             'nvim-treesitter/nvim-treesitter',
             build = ':TSUpdate',
@@ -258,6 +251,7 @@ M.setup = function()
                 highlight = { enable = true },
                 incremental_selection = { enable = true },
                 indent = { enable = true },
+		        branch = "main",
             },
             --config = function()
             --    local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
@@ -276,16 +270,7 @@ M.setup = function()
             --    })
             --end,
         },
-        { 'github/copilot.vim',          lazy = false },
-        {
-            'CopilotC-Nvim/CopilotChat.nvim',
-            dependencies = {
-                { 'nvim-lua/plenary.nvim', branch = 'master' },
-            },
-            build = 'make tiktoken',
-            opts = {},
-        },
-        { 'ActivityWatch/aw-watcher-vim' },
+        --{ 'ActivityWatch/aw-watcher-vim' },
         {
             'obsidian-nvim/obsidian.nvim',
             version = '*',
@@ -333,8 +318,9 @@ M.setup = function()
             lazy = false,   -- This plugin is already lazy
             config = function()
                 vim.g.rustaceanvim = function()
-                    -- Update this path
-                    local extension_path = vim.env.HOME .. '/home/joaj/.vscode/extensions/vadimcn.vscode-lldb-1.10.0/'
+                    -- use the latest installed vscode-lldb extension
+                    local candidates = vim.fn.glob(vim.env.HOME .. '/.vscode/extensions/vadimcn.vscode-lldb-*', true, true)
+                    local extension_path = candidates[#candidates] and candidates[#candidates] .. '/' or ''
                     local codelldb_path = extension_path .. 'adapter/codelldb'
                     local liblldb_path = extension_path .. 'lldb/lib/liblldb.so'
                     local cfg = require 'rustaceanvim.config'

@@ -20,7 +20,7 @@ M.telescope_keymaps = function(wk)
         { '<leader>s.',       builtin.oldfiles,                       desc = "[S]earch Recent Files ('.' for repeat)" },
         { '<leader>sc',       telescope.extensions.neoclip.default,   desc = "[S]earch [C]lipboard" },
         { '<leader><leader>', builtin.buffers,                        desc = '[ ] Find existing buffers' },
-        { '<leader>sp',       telescope.extensions.projects.projects, desc = '[S]earch [P]rojects' },
+        --{ '<leader>sp',       telescope.extensions.projects.projects, desc = '[S]earch [P]rojects' },
         { '<leader>/',        builtin.current_buffer_fuzzy_find,      desc = '[/] Fuzzily search in current buffer' },
         {
             '<leader>s/',
@@ -152,7 +152,7 @@ M.dap_keymaps = function(wk)
     local widgets = require 'dap.ui.widgets'
     wk.add {
         { '<leader>d',  group = 'Dap' },
-        { '<loader>db', dap.toggle_breakpoint, desc = 'Toggle Breakpoint (Dap)' },
+        { '<leader>db', dap.toggle_breakpoint, desc = 'Toggle Breakpoint (Dap)' },
         { '<leader>dc', dap.continue,          desc = 'Continue (Dap)' },
         { '<leader>di', dap.step_into,         desc = 'Step Into (Dap)' },
         { '<leader>do', dap.step_over,         desc = 'Step Over (Dap)' },
@@ -160,13 +160,13 @@ M.dap_keymaps = function(wk)
         { '<leader>dr', dap.repl.toggle,       desc = 'Toggle Repl (Dap)' },
         { '<leader>dL', dap.run_last,          desc = 'Run Last (Dap)' },
         {
-            '<loader>dl',
+            '<leader>dl',
             function()
                 require('osv').launch { port = 8086 }
             end,
             desc = 'Launch nvim plugin (Dap)',
         },
-        { '<loader>dw', widgets.hover, desc = 'Widgets Hover (Dap)' },
+        { '<leader>dw', widgets.hover, desc = 'Widgets Hover (Dap)' },
         {
             '<leader>df',
             function()
