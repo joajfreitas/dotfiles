@@ -1,20 +1,28 @@
 local wezterm = require("wezterm")
 
-function appearance(wezterm)
-    if wezterm.gui.get_appearance() == "Light" then
+-- wezterm.gui is unavailable during early startup / mux evaluation,
+-- so guard it and fall back gracefully instead of erroring
+function appearance()
+    if wezterm.gui then
+        if wezterm.gui.get_appearance():find("Dark") then
+            return "GruvboxDark"
+        end
         return "GruvboxLight"
-    else
-        return "GruvboxDark"
     end
+    return "GruvboxDark"
 end
 
 return {
 	font = wezterm.font("FiraCode"),
 	font_size = 10,
-	color_scheme = appearance(wezterm),
+	--front_end = "OpenGL",
+        max_fps=30,
+        animation_fps=30,
+        cursor_blink_rate=0,
+	color_scheme = appearance(),
 	use_fancy_tab_bar = false,
 	scrollback_lines = 50000,
-	window_background_opacity = 0.92,
+	window_background_opacity = 1.0,
 	keys = {
 		{
 			key = "h",
@@ -126,5 +134,6 @@ return {
 			action = wezterm.action.ActivateTab(9),
 		},
 	},
-	enable_wayland = false,
+	--enable_wayland = false,
+        audible_bell = "Disabled"
 }
