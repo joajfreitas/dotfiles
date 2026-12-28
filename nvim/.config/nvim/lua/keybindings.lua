@@ -20,7 +20,7 @@ M.telescope_keymaps = function(wk)
         { '<leader>s.',       builtin.oldfiles,                       desc = "[S]earch Recent Files ('.' for repeat)" },
         { '<leader>sc',       telescope.extensions.neoclip.default,   desc = "[S]earch [C]lipboard" },
         { '<leader><leader>', builtin.buffers,                        desc = '[ ] Find existing buffers' },
-        { '<leader>sp',       telescope.extensions.projects.projects, desc = '[S]earch [P]rojects' },
+        --{ '<leader>sp',       telescope.extensions.projects.projects, desc = '[S]earch [P]rojects' },
         { '<leader>/',        builtin.current_buffer_fuzzy_find,      desc = '[/] Fuzzily search in current buffer' },
         {
             '<leader>s/',
@@ -152,7 +152,7 @@ M.dap_keymaps = function(wk)
     local widgets = require 'dap.ui.widgets'
     wk.add {
         { '<leader>d',  group = 'Dap' },
-        { '<loader>db', dap.toggle_breakpoint, desc = 'Toggle Breakpoint (Dap)' },
+        { '<leader>db', dap.toggle_breakpoint, desc = 'Toggle Breakpoint (Dap)' },
         { '<leader>dc', dap.continue,          desc = 'Continue (Dap)' },
         { '<leader>di', dap.step_into,         desc = 'Step Into (Dap)' },
         { '<leader>do', dap.step_over,         desc = 'Step Over (Dap)' },
@@ -160,13 +160,13 @@ M.dap_keymaps = function(wk)
         { '<leader>dr', dap.repl.toggle,       desc = 'Toggle Repl (Dap)' },
         { '<leader>dL', dap.run_last,          desc = 'Run Last (Dap)' },
         {
-            '<loader>dl',
+            '<leader>dl',
             function()
                 require('osv').launch { port = 8086 }
             end,
             desc = 'Launch nvim plugin (Dap)',
         },
-        { '<loader>dw', widgets.hover, desc = 'Widgets Hover (Dap)' },
+        { '<leader>dw', widgets.hover, desc = 'Widgets Hover (Dap)' },
         {
             '<leader>df',
             function()
@@ -174,6 +174,24 @@ M.dap_keymaps = function(wk)
             end,
             desc = 'Widgets Frames (Dap)',
         },
+    }
+end
+
+--- Test keymaps (neotest)
+M.neotest_keymaps = function(wk)
+    local neotest = require 'neotest'
+    wk.add {
+        { '<leader>t',  group = 'Test' },
+        { '<leader>tt', function() neotest.run.run() end,                    desc = 'Run nearest test' },
+        { '<leader>tf', function() neotest.run.run(vim.fn.expand '%') end,   desc = 'Run tests in file' },
+        { '<leader>tl', function() neotest.run.run_last() end,               desc = 'Run last test' },
+        { '<leader>td', function() neotest.run.run { strategy = 'dap' } end, desc = 'Debug nearest test' },
+        { '<leader>ta', function() neotest.run.attach() end,                 desc = '[a]ttach to running test' },
+        { '<leader>tS', function() neotest.summary.toggle() end,             desc = 'Test [S]ummary' },
+        { '<leader>to', function() neotest.output.open { enter = true } end, desc = 'Test [o]utput' },
+        { '<leader>tO', function() neotest.output_panel.toggle() end,        desc = 'Test output panel' },
+        { '<leader>tq', function() neotest.run.stop() end,                   desc = 'Stop running tests' },
+        { '<leader>tr', '<cmd>RustLsp testables<cr>',                        desc = '[R]ust testables (rustaceanvim)' },
     }
 end
 
@@ -290,6 +308,7 @@ M.setup = function()
     M.lsp_keymaps(wk)
     M.zen_mode_keymaps(wk)
     M.dap_keymaps(wk)
+    M.neotest_keymaps(wk)
     M.gitsigns_keymaps(wk)
     M.neogit_keymaps(wk)
 

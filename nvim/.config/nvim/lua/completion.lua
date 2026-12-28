@@ -1,8 +1,8 @@
 local M = {}
 
 M.setup = function()
-    cmp = require 'cmp'
-    lvim = require 'lvim'
+    local cmp = require 'cmp'
+    local lvim = require 'lvim'
 
     vim.g.cmptoggle = true
 
@@ -23,13 +23,11 @@ M.setup = function()
             end,
         },
         sources = {
-            { name = 'copilot' },
             { name = 'nvim_lsp' },
             { name = 'luasnip' },
             { name = 'path' },
             { name = 'emoji' },
             { name = 'buffer' },
-            { name = 'cmp_tabnine' },
             { name = 'ledger' },
         },
         formatting = {
